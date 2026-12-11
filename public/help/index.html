@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Регламенты парка — Помощник сотрудника</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --warn-bg: #fef2f2;
+      --warn-border: #ef4444;
+      --warn-text: #991b1b;
+      --tip-bg: #fffbeb;
+      --tip-border: #f59e0b;
+      --tip-text: #92400e;
+      --cat-cards: #0284c7;
+      --cat-cards-bg: #e0f2fe;
+      --cat-prizes: #7c3aed;
+      --cat-prizes-bg: #ede9fe;
+      --cat-tech: #059669;
+      --cat-tech-bg: #d1fae5;
+      --radius: 14px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 16px 10px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    }
+
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .brand {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      width: 20px;
+      height: 20px;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 44px 0 42px;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .search-input:focus {
+      border-color: #60a5fa;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 6px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 22px;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .clear-btn.visible {
+      display: flex;
+    }
+
+    /* Category Chips */
+    .chips-wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0 2px;
+      scrollbar-width: none;
+    }
+
+    .chips-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #ffffff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 14px 40px;
+    }
+
+    .results-meta {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 2px 2px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Cards List */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-item {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .card-item:active {
+      transform: scale(0.99);
+      border-color: var(--primary);
+    }
+
+    .card-num {
+      flex: 0 0 auto;
+      min-width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-cat {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    .cat-cards { background: var(--cat-cards-bg); color: var(--cat-cards); }
+    .cat-prizes { background: var(--cat-prizes-bg); color: var(--cat-prizes); }
+    .cat-tech { background: var(--cat-tech-bg); color: var(--cat-tech); }
+
+    .card-title {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-arrow {
+      flex: 0 0 auto;
+      color: #94a3b8;
+      font-size: 20px;
+      align-self: center;
+      padding-left: 4px;
+    }
+
+    /* Empty Search State */
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 16px;
+    }
+
+    .reset-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Detail View */
+    .detail-view {
+      display: none;
+    }
+
+    .detail-view.active {
+      display: block;
+    }
+
+    .list-view.hidden {
+      display: none;
+    }
+
+    .back-bar {
+      margin-bottom: 12px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 18px 16px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .detail-header {
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .detail-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .detail-num {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    /* Content Blocks inside Detail */
+    .block {
+      margin-bottom: 18px;
+    }
+
+    .block:last-child {
+      margin-bottom: 0;
+    }
+
+    .block-context {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .block-label {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 0 0 6px;
+    }
+
+    .block-context p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .section-heading {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 20px 0 10px;
+      color: var(--text);
+    }
+
+    .sub-heading {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 16px 0 8px;
+      padding: 6px 10px;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      color: var(--text);
+    }
+
+    /* Steps List */
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-marker {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .step-content {
+      flex: 1;
+      min-width: 0;
+      font-size: 16px;
+    }
+
+    .step-content ul, .plain-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .step-content li, .plain-list li {
+Используйте код с осторожностью.
+margin-bottom: 6px;
+}
+.plain-list {
+margin-top: 4px;
+}
+/* Warning / Rule Callout */
+.alert-box {
+background: var(--warn-bg);
+border: 1px solid #fecaca;
+border-left: 5px solid var(--warn-border);
+border-radius: 12px;
+padding: 14px 14px;
+margin-top: 16px;
+}
+.alert-title {
+display: flex;
+align-items: center;
+gap: 6px;
+font-size: 15px;
+font-weight: 800;
+text-transform: uppercase;
+letter-spacing: 0.03em;
+color: var(--warn-text);
+margin: 0 0 8px;
+}
+.alert-box ul {
+margin: 0;
+padding-left: 20px;
+color: #7f1d1d;
+}
+.alert-box li {
+margin-bottom: 6px;
+}
+.alert-box li:last-child {
+margin-bottom: 0;
+}
+.alert-box p {
+margin: 0;
+color: #7f1d1d;
+}
+/* Cross-reference Button */
+.xref-link {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+margin-top: 6px;
+padding: 8px 12px;
+background: var(--primary-soft);
+border: 1px solid #bfdbfe;
+border-radius: 10px;
+color: var(--primary-hover);
+font-weight: 700;
+font-size: 15px;
+text-decoration: none;
+cursor: pointer;
+}
+/* POS Image & Fallback */
+.photo-figure {
+margin: 12px 0 6px;
+background: var(--surface-alt);
+border: 1px solid var(--border);
+border-radius: 12px;
+overflow: hidden;
+}
+.photo-trigger {
+display: block;
+width: 100%;
+padding: 0;
+border: none;
+background: transparent;
+cursor: zoom-in;
+position: relative;
+}
+.photo-trigger img {
+display: block;
+width: 100%;
+max-height: 360px;
+object-fit: contain;
+background: #0f172a;
+}
+.zoom-badge {
+position: absolute;
+bottom: 10px;
+right: 10px;
+background: rgba(15, 23, 42, 0.85);
+color: #ffffff;
+font-size: 12px;
+font-weight: 600;
+padding: 5px 10px;
+border-radius: 8px;
+pointer-events: none;
+}
+.photo-caption {
+padding: 8px 12px;
+font-size: 14px;
+font-weight: 600;
+color: var(--text-muted);
+border-top: 1px solid var(--border-light);
+}
+.img-fallback {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 6px;
+padding: 24px 16px;
+background: #f8fafc;
+color: #475569;
+text-align: center;
+border-bottom: 1px solid var(--border-light);
+}
+.img-fallback-icon {
+font-size: 28px;
+}
+.img-fallback-file {
+font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+font-size: 13px;
+background: #e2e8f0;
+color: #0f172a;
+padding: 3px 8px;
+border-radius: 6px;
+word-break: break-all;
+}
+.img-fallback-hint {
+font-size: 13px;
+color: #64748b;
+}
+/* Lightbox Modal */
+.lightbox {
+position: fixed;
+inset: 0;
+z-index: 100;
+background: rgba(2, 6, 23, 0.95);
+display: none;
+flex-direction: column;
+}
+.lightbox.open {
+display: flex;
+}
+.lightbox-top {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 12px 16px;
+color: #ffffff;
+gap: 12px;
+}
+.lightbox-title {
+font-size: 14px;
+font-weight: 600;
+color: #e2e8f0;
+}
+.lightbox-close {
+background: rgba(255, 255, 255, 0.16);
+border: none;
+color: #ffffff;
+font-size: 24px;
+width: 40px;
+height: 40px;
+border-radius: 10px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+flex: 0 0 auto;
+}
+.lightbox-body {
+flex: 1;
+overflow: auto;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 8px;
+touch-action: pinch-zoom pan-x pan-y;
+}
+.lightbox-body img {
+max-width: 100%;
+max-height: 100%;
+object-fit: contain;
+border-radius: 8px;
+}
+mark {
+background: #fef08a;
+color: #0f172a;
+padding: 0 2px;
+border-radius: 3px;
+}
+code {
+font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+background: #e2e8f0;
+padding: 1px 6px;
+border-radius: 5px;
+font-size: 14px;
+}
+
+
+Регламенты парка
+14 инструкций
+
+×
+Все (14)
+Карты и оплата
+Призотека и возвраты
+Аппараты и оборудование
+
+
+Показано: 14 из 14
+
+Фото кассы
+×
+
+
+
+
+// Категории строго по 00_navigator_sotrudnika.md
+const CATEGORIES = {
+cards: { label: "Карты и оплата", cls: "cat-cards" },
+prizes: { label: "Призотека и возвраты", cls: "cat-prizes" },
+tech: { label: "Аппараты и оборудование", cls: "cat-tech" }
+};
+// Полная база 14 регламентов + синонимы для мгновенного поиска на смене
+const GUIDES = [
+{
+id: "01",
+category: "cards",
+title: "Подошёл гость с картой другого парка",
+summary: "Гость пытается оплатить игры или воспользоваться услугами по карте, выпущенной в другом парке сети.",
+keywords: "другой парк чужая карта сеть кофе 10 турбоигр регистрация новая карта подарок",
+html: `
+
+Что произошло
+Гость пытается оплатить игры или воспользоваться услугами по карте, выпущенной в другом парке сети.
+Пошаговый алгоритм действий
+}, { id: "02", category: "tech", title: "Застряли тикеты в тикет-хаусе", summary: "Гость позвал сотрудника, потому что в тикет-хаусе замяло тикеты или аппарат перестал их принимать.", keywords: "тикеты тикет-хаус замяло застряли мешок счетчик ключ перезапуск питание билеты", html:
+
+Что произошло
+Гость позвал сотрудника, потому что в тикет-хаусе замяло тикеты или аппарат перестал их принимать.
+Пошаговый алгоритм действий
+Важное правило
+• Счетчик не обнуляется: при выключении питания тикет-хаус запоминает количество уже принятых тикетов (например, 220 штук). После повторного включения он продолжит считать с того же значения.
+}, { id: "03", category: "cards", title: "Не работает карта гостя", summary: "Гость обратился на кассу с жалобой, что его игровая карта не срабатывает на аппаратах или не проводится.", keywords: "не работает карта сломалась замена бесплатная замена размагнитилась считыватель перенос баланса", html:
+
+Что произошло
+Гость обратился на кассу с жалобой, что его игровая карта не срабатывает на аппаратах или не проводится.
+Пошаговый алгоритм действий
+}, { id: "04", category: "cards", title: "Закончилась чековая лента при оплате картой", summary: "Во время безналичной оплаты (банковской картой) в терминале или кассе закончилась чековая лента. Деньги списались, но на кассе ошибка.", keywords: "чековая лента бумага закончилась безнал оплата картой списались деньги ошибка управляющий рулон", html:
+
+Что произошло
+Во время безналичной оплаты (банковской картой) в терминале или кассе закончилась чековая лента. В результате деньги со счета гостя списываются, но на нашем терминале операция не проходит и выдает ошибку.
+Пошаговый алгоритм действий
+Важное правило (профилактика)
+• Постоянно следите за остатком чековой ленты на кассе и терминале, чтобы менять рулон заранее и не допускать подобных сбоев при оплате.
+}, { id: "05", category: "cards", title: "Гость регистрировался, но потерял карту", summary: "Гость подошел на кассу и сообщил, что ранее проходил регистрацию на сайте, но потерял свою игровую карту.", keywords: "потерял карту утеря восстановить номер телефона поиск задать владельца регистрация сайт база", images: [ { src: "images/zadat_vladelca.jpg", caption: "Экран кассы: кнопка «Задать владельца»" } ], html:
+
+Что произошло
+Гость подошел на кассу и сообщил, что ранее проходил регистрацию на сайте, но потерял свою игровую карту.
+Пошаговый алгоритм действий
+Важное правило (кнопка «Задать владельца»)
+• Кнопка «Задать владельца» (см. фото экрана кассы ниже) работает только в том случае, если номер телефона гостя уже есть в базе данных нашего сайта.
+• Если гость не регистрировался на сайте, просто вписать номер телефона в карту на кассе нельзя — данные не сохранятся, и восстановить карту по номеру телефона в будущем будет невозможно.
+}, { id: "06", category: "prizes", title: "Не сканируется штрих-код приза", summary: "При выдаче приза в призотеке сканер не считывает штрих-код с упаковки товара.", keywords: "штрих-код штрихкод сканер не читает пикает призотека без штрих-кода вручную цифры", html:
+
+Что произошло
+При выдаче приза в призотеке сканер не считывает штрих-код с упаковки товара.
+Пошаговый алгоритм действий
+}, { id: "07", category: "prizes", title: "Возврат и обмен призов (включая технику)", summary: "Гость обратился на кассу с просьбой вернуть тикеты за выданный приз или обменять его (не понравился цвет, передумал, сломался или брак).", keywords: "возврат приза обмен цвет не понравился передумал сломался брак гарантия 14 дней чек тикеты", html:
+
+Что произошло
+Гость обратился на кассу с просьбой вернуть тикеты за выданный приз или обменять его (не понравился цвет, передумал, приз сломался или выявлен брак).
+Пошаговый алгоритм действий (в зависимости от ситуации)
+1. Гость передумал сразу после получения приза
+• Тикеты не возвращаются, но если гость обратился сразу у призотеки — можно обменять приз на другой на эту же сумму тикетов.
+• Если гость просит вернуть приз надлежащего качества просто потому, что не понравился цвет — вежливо откажите: по правилам парка призы возврату не подлежат.
+2. Приз сломался после выдачи
+• Вспомните или проверьте: проверял ли кассир приз перед выдачей.
+• Если перед отдачей гостю приз проверялся и был полностью исправен — возврат тикетов и обмен не производятся.
+3. Гость вернулся позже с призом и чеком
+• Если гость пришел спустя время с призом и чеком о получении — возврат тикетов возможен только через управляющую.
+• Без чека возврат тикетов невозможен ни при каких условиях.
+4. Заводской брак у техники (гарантия 14 дней)
+• Единственное исключение для самостоятельного возврата на кассе — заводской брак у техники.
+• Гарантия на технику составляет 2 недели (14 дней) с момента получения. При выдаче техники вместе с основным чеком гостю всегда выдается отдельный гарантийный чек.
+• Для оформления возврата бракованной техники откройте пошаговую инструкцию с фото кассы:
+}, { id: "08", category: "tech", title: "Аэрохоккей не выдает шайбу", summary: "Гость оплатил игру в аэрохоккей картой, но аппарат не выдал шайбу на игровое поле.", keywords: "аэрохоккей шайба не выдает застряла отвертка болтики луз компенсация игра", html:
+
+Что произошло
+Гость оплатил игру в аэрохоккей картой, но аппарат не выдал шайбу на игровое поле.
+Пошаговый алгоритм действий
+}, { id: "09", category: "tech", title: "На аэрохоккей пролили напиток", summary: "На поверхность или борт аэрохоккея поставили стаканчик или пролили жидкость. Важно срочно включить воздух!", keywords: "аэрохоккей пролили вода напиток стаканчик сок кофе жидкость картон разбухнет воздух", html:
+
+Что произошло
+На поверхность или борт аэрохоккея поставили стаканчик или пролили жидкость.
+Важное правило (почему это критично)
+• Внутри стола аэрохоккея находится картонная прослойка. Если жидкость попадет внутрь и картон намокнет, он разбухнет, и аппарат полностью выйдет из строя. Заменить этот картон или починить такой аппарат невозможно.
+Пошаговый алгоритм действий (если напиток уже пролили)
+Профилактика
+• Сразу убирайте с бортов аэрохоккея любые оставленные стаканчики.
+• Если видите, что гости собираются поставить напитки или тяжелые предметы на стол, вежливо попросите не делать этого.
+}, { id: "10", category: "prizes", title: "Как делать возврат техники по чеку (пошагово с фото)", summary: "Пошаговая инструкция для кассы по оформлению возврата бракованной техники по гарантийному чеку (срок гарантии 14 дней).", keywords: "возврат техники чек номер операции кассовые операции возврат продажи удал оформить чек брак гарантия фото", images: [ { src: "images/step1_vozvrat_prodazhi.jpg", caption: "Шаг 1: Кнопка «Возврат продажи»" }, { src: "images/step2_nomer_cheka.jpg", caption: "Шаг 2: Ввод номера операции с чека" }, { src: "images/step3_udalit_poziciyu.jpg", caption: "Шаг 3: Удаление лишних позиций кнопкой «Удал.»" }, { src: "images/step4_oformit_chek.jpg", caption: "Шаг 4: Завершение возврата кнопкой «Оформить чек»" } ], html:
+
+Когда оформляется возврат
+• Возврат возможен только для бракованной техники.
+• Срок гарантии на технику — 2 недели (14 дней) с момента получения.
+• Для возврата у гостя должен быть отдельный гарантийный чек на технику, который выдавался вместе с основным чеком.
+Пошаговый алгоритм на кассе
+Шаг 1. Откройте меню возврата
+Шаг 2. Введите номер чека
+Шаг 3. Удалите лишние позиции (если в чеке было несколько товаров)
+Шаг 4. Завершите оформление возврата
+}, { id: "11", category: "cards", title: "Возврат денежных средств с карты", summary: "Гость обратился на кассу с просьбой вернуть неиспользованные деньги с игровой карты или сдать саму карту за 30 рублей.", keywords: "возврат денег баланс с карты 30 рублей сдать пластик наличные управляющий", html:
+
+Что произошло
+Гость обратился на кассу с просьбой вернуть неиспользованные денежные средства с игровой карты или вернуть деньги за саму пластиковую карту.
+Пошаговый алгоритм действий
+Важное правило
+• Кассир не оформляет денежные возвраты с баланса карты самостоятельно и не выдает наличные из кассы без участия управляющего.
+}, { id: "12", category: "cards", title: "Ошибочное пополнение турбо-пакета через сайт", summary: "Гость по ошибке оплатил турбо-пакет на сайте вместо обычного пополнения баланса и требует вернуть деньги на кассе.", keywords: "турбо турбо-пакет сайт онлайн оплата эквайринг вторник будни банк оспаривание", html:
+
+Что произошло
+Гость обратился на кассу с жалобой, что по ошибке оплатил турбо-пакет на сайте вместо обычного пополнения баланса, и требует вернуть деньги.
+Пошаговый алгоритм действий
+Важное правило
+• Не пытайтесь отменить онлайн-платеж с сайта через кассовый терминал парка — оплата прошла через интернет-эквайринг, и касса не имеет доступа к таким возвратам.
+}, { id: "13", category: "cards", title: "Неправильное пополнение карты на кассе", summary: "Кассир по ошибке пополнил игровую карту не на ту сумму или зачислил средства не на ту карту.", keywords: "ошибка пополнения не та сумма не на ту карту бонусы 500 рублей рабочая карта перенос баланса", html:
+
+Что произошло
+Кассир по ошибке пополнил игровую карту не на ту сумму или зачислил средства не на ту карту.
+Пошаговый алгоритм действий
+Ситуация 1. Ошибочно пополнили новую карту (еще не выданную гостю)
+Ситуация 2. Ошибочно пополнили личную карту гостя
+Важное правило
+• Обязательно проверяйте начисление бонусов при пополнении от 500 ₽ — на карте гостя не должно остаться «лишних» бонусов от отмененной ошибки, а следующий гость должен получить их в полном объеме.
+}, { id: "14", category: "tech", title: "Списание с карты без запуска игры", summary: "Гость приложил карту к аппарату, баланс списался, но игра так и не запустилась.", keywords: "списались деньги баланс игра не запустилась история карты транзакции проверка сбой", html:
+
+Что произошло
+Гость обратился на кассу с жалобой, что приложил карту к аппарату, баланс списался, но игра так и не запустилась.
+Пошаговый алгоритм действий
+Важное правило
+• Никогда не начисляйте возврат «на слово» без сверки истории карты — в большинстве случаев гость просто не замечает, что баланс обнулился на предыдущем аппарате.
+`
+}
+];
+// DOM Elements
+const searchInput = document.getElementById("searchInput");
+const clearSearchBtn = document.getElementById("clearSearch");
+const categoryChips = document.getElementById("categoryChips");
+const listView = document.getElementById("listView");
+const detailView = document.getElementById("detailView");
+const cardsList = document.getElementById("cardsList");
+const resultsCount = document.getElementById("resultsCount");
+const brandHome = document.getElementById("brandHome");
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxTitle = document.getElementById("lightboxTitle");
+const lightboxClose = document.getElementById("lightboxClose");
+let activeCategory = "all";
+let searchQuery = "";
+// Normalize Russian text for resilient search (ё -> е, lowercase)
+function normalizeText(str) {
+return (str || "")
+.toLowerCase()
+.replace(/ё/g, "е")
+.trim();
+}
+function escapeHtml(str) {
+return str
+.replace(/&/g, "&")
+.replace(/</g, "<")
+.replace(/>/g, ">")
+.replace(/"/g, """);
+}
+function highlightText(text, query) {
+if (!query) return escapeHtml(text);
+const safeText = escapeHtml(text);
+const tokens = normalizeText(query).split(/\s+/).filter(Boolean);
+if (!tokens.length) return safeText;
+const pattern = tokens
+.map(t => t.replace(/[.*+?^${}()|[]\]/g, "$&").replace(/е/g, "[её]"))
+.join("|");
+const regex = new RegExp((${pattern}), "gi");
+return safeText.replace(regex, "$1");
+}
+// Filter guides by category and multi-word query across title, summary, body text, keywords, id
+function getFilteredGuides() {
+const normQuery = normalizeText(searchQuery);
+const tokens = normQuery ? normQuery.split(/\s+/).filter(Boolean) : [];
+return GUIDES.filter(g => {
+if (activeCategory !== "all" && g.category !== activeCategory) {
+return false;
+}
+if (!tokens.length) return true;
+const plainBody = g.html.replace(/<[^>]+>/g, " ");
+const haystack = normalizeText(${g.id} ${g.title} ${g.summary} ${g.keywords} ${plainBody});
+return tokens.every(token => haystack.includes(token));
+});
+}
+function renderList() {
+const filtered = getFilteredGuides();
+resultsCount.textContent = Показано: ${filtered.length} из ${GUIDES.length};
+if (!filtered.length) {
+cardsList.innerHTML = `
+По запросу «${escapeHtml(searchQuery)}» ничего не найдено.
+Сбросить поиск и фильтры
+
+`;
+document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+searchQuery = "";
+searchInput.value = "";
+clearSearchBtn.classList.remove("visible");
+setActiveCategory("all");
+renderList();
+});
+return;
+}
+cardsList.innerHTML = filtered.map(g => {
+const cat = CATEGORIES[g.category];
+return `
+
+${g.id}
+
+${cat.label}
+${highlightText(g.title, searchQuery)}
+${highlightText(g.summary, searchQuery)}
+›
+
+`;
+}).join("");
+}
+// Build photo block with graceful onerror fallback & Lightbox trigger
+function buildPhotoHtml(imgObj) {
+const safeSrc = escapeHtml(imgObj.src);
+const safeCap = escapeHtml(imgObj.caption);
+return <figure class="photo-figure"> <button type="button" class="photo-trigger" data-full-src="${safeSrc}" data-caption="${safeCap}"> <img src="${safeSrc}" alt="${safeCap}" loading="lazy" onerror="handleImgError(this, '${safeSrc}')" /> <span class="zoom-badge">Нажмите, чтобы увеличить</span> </button> <figcaption class="photo-caption">${safeCap}</figcaption> </figure>;
+}
+window.handleImgError = function(imgEl, expectedPath) {
+const trigger = imgEl.closest(".photo-trigger");
+if (!trigger) return;
+const fallback = document.createElement("div");
+fallback.className = "img-fallback";
+fallback.innerHTML = <div class="img-fallback-icon" aria-hidden="true">&#128247;</div> <div>Фото кассы не загружено</div> <div class="img-fallback-file">${expectedPath}</div> <div class="img-fallback-hint">Поместите файл в папку <code>images/</code> репозитория</div>;
+trigger.replaceWith(fallback);
+};
+function renderDetail(guide) {
+const cat = CATEGORIES[guide.category];
+detailView.innerHTML = <div class="back-bar"> <button type="button" class="back-btn" id="backToListBtn">&larr; Все инструкции</button> </div> <article class="detail-card"> <div class="detail-header"> <div class="detail-meta"> <span class="detail-num">№ ${guide.id}</span> <span class="card-cat ${cat.cls}">${cat.label}</span> </div> <h1 class="detail-title">${escapeHtml(guide.title)}</h1> </div> <div class="detail-body">${guide.html}</div> </article>;
+// Inject photo slots if present
+if (guide.images && guide.images.length) {
+guide.images.forEach((imgObj, idx) => {
+const slot = detailView.querySelector([data-img-slot="${idx}"]);
+if (slot) {
+slot.innerHTML = buildPhotoHtml(imgObj);
+}
+});
+}
+// Bind Back button (uses history.back if hash was pushed, otherwise resets hash)
+document.getElementById("backToListBtn").addEventListener("click", () => {
+if (window.location.hash) {
+window.location.hash = "";
+} else {
+showList();
+}
+});
+// Bind Lightbox triggers
+detailView.querySelectorAll(".photo-trigger").forEach(btn => {
+btn.addEventListener("click", () => {
+openLightbox(btn.dataset.fullSrc, btn.dataset.caption);
+});
+});
+listView.classList.add("hidden");
+detailView.classList.add("active");
+window.scrollTo({ top: 0, behavior: "instant" });
+}
+function showList() {
+detailView.classList.remove("active");
+detailView.innerHTML = "";
+listView.classList.remove("hidden");
+renderList();
+}
+// Hash Routing (#01 .. #14) so Android/iOS system Back button works natively
+function handleRoute() {
+const rawHash = window.location.hash.replace(/^#/, "").trim();
+if (!rawHash) {
+showList();
+return;
+}
+const padded = rawHash.padStart(2, "0");
+const found = GUIDES.find(g => g.id === padded || g.id === rawHash);
+if (found) {
+renderDetail(found);
+} else {
+showList();
+}
+}
+function setActiveCategory(cat) {
+activeCategory = cat;
+categoryChips.querySelectorAll(".chip").forEach(chip => {
+chip.classList.toggle("active", chip.dataset.cat === cat);
+});
+}
+// Search Events
+searchInput.addEventListener("input", e => {
+searchQuery = e.target.value;
+clearSearchBtn.classList.toggle("visible", searchQuery.length > 0);
+if (window.location.hash) {
+history.replaceState(null, "", window.location.pathname + window.location.search);
+detailView.classList.remove("active");
+listView.classList.remove("hidden");
+}
+renderList();
+});
+clearSearchBtn.addEventListener("click", () => {
+searchQuery = "";
+searchInput.value = "";
+clearSearchBtn.classList.remove("visible");
+searchInput.focus();
+if (window.location.hash) {
+history.replaceState(null, "", window.location.pathname + window.location.search);
+detailView.classList.remove("active");
+listView.classList.remove("hidden");
+}
+renderList();
+});
+// Category Chips Events
+categoryChips.addEventListener("click", e => {
+const chip = e.target.closest(".chip");
+if (!chip) return;
+setActiveCategory(chip.dataset.cat);
+if (window.location.hash) {
+history.replaceState(null, "", window.location.pathname + window.location.search);
+detailView.classList.remove("active");
+listView.classList.remove("hidden");
+}
+renderList();
+});
+// Brand Home Click
+brandHome.addEventListener("click", () => {
+searchQuery = "";
+searchInput.value = "";
+clearSearchBtn.classList.remove("visible");
+setActiveCategory("all");
+if (window.location.hash) {
+window.location.hash = "";
+} else {
+showList();
+}
+});
+// Lightbox Functions
+function openLightbox(src, caption) {
+lightboxImg.src = src;
+lightboxImg.alt = caption || "Фото кассы";
+lightboxTitle.textContent = caption || "Фото кассы";
+lightbox.classList.add("open");
+document.body.style.overflow = "hidden";
+}
+function closeLightbox() {
+lightbox.classList.remove("open");
+lightboxImg.src = "";
+document.body.style.overflow = "";
+}
+lightboxClose.addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", e => {
+if (e.target === lightbox || e.target === document.getElementById("lightboxBody")) {
+closeLightbox();
+}
+});
+document.addEventListener("keydown", e => {
+if (e.key === "Escape" && lightbox.classList.contains("open")) {
+closeLightbox();
+}
+});
+window.addEventListener("hashchange", handleRoute);
+// Initial Render
+handleRoute();
+
+  </script>
+</body>
+</html>
